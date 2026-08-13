@@ -195,10 +195,9 @@ def format_for_graph(x):
 
 
 def format_graph_output(state):
-    if not isinstance(state, dict):
-        return str(state)
-
-    return state.get("manager_output", "")
+    return {
+        "output": state.get("manager_output", "")
+    }
 
 
 formatted_agent_chain = (
@@ -206,10 +205,8 @@ formatted_agent_chain = (
     | graph
     | RunnableLambda(format_graph_output)
 ).with_types(
-    input_type=AgentInput,
-    output_type=str
+    input_type=AgentInput
 )
-
 
 # ============================================================
 # 7. FASTAPI + LANGSERVE
